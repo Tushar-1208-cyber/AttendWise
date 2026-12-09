@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Digii Media Kit Brand Palette */
+  --color-digii-red: #FF0000;
+  --color-digii-red-tint: #C40000; /* WCAG AA small text on white/light */
+  --color-digii-yellow: #FFBC00;
+  --color-digii-orange: #FF5500;
+  --color-digii-pink: #FF0086;
+  --color-digii-green: #00D647;
+  --color-digii-blue: #0098FF;
+  --color-digii-purple: #8A40FF;
+  --color-digii-royal: #003399;
+
+  /* Light Theme Surfaces & Text */
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #F6F7F9;
+  --surface-elevated: #FFFFFF;
+  --surface-backdrop: #ECEFF4;
+  --border-subtle: #E5E7EB;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --heading-brand: #003399;
+
+  /* Status accessible pairs */
+  --status-safe-bg: #E6FAEE;
+  --status-safe-text: #006B24;
+  --status-watch-bg: #FFF6D6;
+  --status-watch-text: #6B4E00;
+  --status-risk-bg: #FFE8E8;
+  --status-risk-text: #C40000;
+}
+
+.dark {
+  --surface-primary: #0F141E;
+  --surface-secondary: #161D2B;
+  --surface-elevated: #1C2536;
+  --surface-backdrop: #070A10;
+  --border-subtle: #283246;
+  --text-primary: #F3F4F6;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --heading-brand: #7AA6FF;
+
+  --status-safe-bg: rgba(0, 214, 71, 0.16);
+  --status-safe-text: #5CEB8B;
+  --status-watch-bg: rgba(255, 188, 0, 0.18);
+  --status-watch-text: #FFD55A;
+  --status-risk-bg: rgba(255, 0, 0, 0.18);
+  --status-risk-text: #FF8585;
+}
+
+@layer base {
+  html {
+    font-family: 'Mark Pro', 'Figtree', system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-backdrop);
+    color: var(--text-primary);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbar for device frame */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--color-digii-royal);
+  outline-offset: 2px;
+}
+.dark *:focus-visible {
+  outline-color: #7AA6FF;
+}
